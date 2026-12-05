@@ -17,8 +17,39 @@ new_sqlite_classes = ["MatchmakerDO", "RoomDO"]
 
 [vars]
 SERVER_CHANNEL = "beta"
-SERVER_ALLOWED_CHANNELS = "dev,beta,production"
+SERVER_ALLOWED_CHANNELS = "dev,beta"
 SERVER_POOL_ID = "cf-beta-v1"
+MULTIPLAYER_MIN_APP_VERSION_CODE = "1"
+MULTIPLAYER_MIN_PROTOCOL_VERSION = "1"
+MULTIPLAYER_MAX_PROTOCOL_VERSION = "1"
+MULTIPLAYER_RULESET_VERSION = "4"
+MULTIPLAYER_MIN_BALANCE_VERSION = "1"
+MULTIPLAYER_MAX_BALANCE_VERSION = "1"
+AI_BACKFILL_TIMEOUT_MS = "5000"
+RECONNECT_GRACE_MS = "15000"
+MAX_CONNECTIONS = "100"
+MAX_ACTIVE_ROOMS = "40"
+MAX_ACTIVE_MATCHES = "40"
+CAPACITY_BUSY_RATIO = "0.9"
+CAPACITY_RETRY_AFTER_SEC = "10"
+MAINTENANCE_MODE = "false"
+
+[env.production]
+name = "minizeus-quickmatch-prod"
+workers_dev = true
+
+[[env.production.durable_objects.bindings]]
+name = "MATCHMAKER"
+class_name = "MatchmakerDO"
+
+[[env.production.durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomDO"
+
+[env.production.vars]
+SERVER_CHANNEL = "production"
+SERVER_ALLOWED_CHANNELS = "production"
+SERVER_POOL_ID = "cf-prod-green-v1"
 MULTIPLAYER_MIN_APP_VERSION_CODE = "1"
 MULTIPLAYER_MIN_PROTOCOL_VERSION = "1"
 MULTIPLAYER_MAX_PROTOCOL_VERSION = "1"
